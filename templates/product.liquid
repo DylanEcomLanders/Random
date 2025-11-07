@@ -1,0 +1,75 @@
+<!-- Product Page Template -->
+<div class="container py-12">
+  <div class="product-container">
+    <div class="product-image">
+      {% if product.featured_image %}
+        <img src="{{ product.featured_image | img_url: '600x' }}" alt="{{ product.featured_image.alt | escape }}">
+      {% endif %}
+    </div>
+    
+    <div class="product-info">
+      <h1>{{ product.title }}</h1>
+      
+      {% if product.description %}
+        <div class="product-description">
+          {{ product.description }}
+        </div>
+      {% endif %}
+      
+      <div class="product-price">
+        {% if product.available %}
+          <span class="price">{{ product.price | money }}</span>
+        {% else %}
+          <span class="badge">Sold Out</span>
+        {% endif %}
+      </div>
+      
+      {% if product.available %}
+        <form action="/cart/add" method="post">
+          <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+          <button type="submit" class="button button-large">Add to Cart</button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<style>
+  .product-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-8);
+    align-items: start;
+  }
+
+  .product-image img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--border-radius-lg);
+  }
+
+  .product-info h1 {
+    margin-bottom: var(--spacing-6);
+  }
+
+  .product-description {
+    margin-bottom: var(--spacing-6);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .product-price {
+    margin-bottom: var(--spacing-6);
+  }
+
+  .price {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary);
+  }
+
+  @media (max-width: 768px) {
+    .product-container {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

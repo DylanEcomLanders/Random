@@ -1,0 +1,21 @@
+{
+  "name": "venom-base-shopify-theme",
+  "version": "1.0.0",
+  "description": "A modern, scalable Shopify theme scaffold providing a solid foundation for building custom Shopify experiences",
+  "main": "index.js",
+  "scripts": {
+    "dev": "shopify theme dev",
+    "build": "shopify theme build",
+    "deploy": "shopify theme publish"
+  },
+  "keywords": [
+    "shopify",
+    "theme",
+    "liquid",
+    "venom",
+    "scaffold"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {}
+}

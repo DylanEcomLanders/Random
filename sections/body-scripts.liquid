@@ -1,0 +1,31 @@
+<!-- Body Scripts Section -->
+<!-- Add JavaScript that should load at the end of the body -->
+<!-- Examples: Analytics, interactivity scripts, performance monitoring, etc. -->
+
+<script>
+  // Initialize theme functionality
+  document.addEventListener('DOMContentLoaded', function() {
+    // Apply dynamic CSS variables based on settings
+    document.documentElement.style.setProperty('--color-primary', '{{ settings.color_primary }}');
+    document.documentElement.style.setProperty('--color-primary-dark', '{{ settings.color_primary_dark }}');
+    document.documentElement.style.setProperty('--color-primary-light', '{{ settings.color_primary_light }}');
+    document.documentElement.style.setProperty('--color-accent', '{{ settings.color_accent }}');
+    document.documentElement.style.setProperty('--color-text', '{{ settings.color_text }}');
+    
+    {% if settings.enable_animations %}
+      document.documentElement.classList.add('animations-enabled');
+    {% endif %}
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Body Scripts",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Body Scripts"
+    }
+  ]
+}
+{% endschema %}

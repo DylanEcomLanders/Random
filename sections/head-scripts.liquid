@@ -1,0 +1,30 @@
+<!-- Head Scripts Section -->
+<!-- Add any third-party scripts or tracking code that needs to load in the head -->
+<!-- Examples: Google Analytics, Pixel tracking, Font preloading, etc. -->
+
+<script>
+  // Theme Configuration
+  window.theme = window.theme || {};
+  window.theme.colors = {
+    primary: '{{ settings.color_primary }}',
+    accent: '{{ settings.color_accent }}',
+    text: '{{ settings.color_text }}'
+  };
+  window.theme.spacing = {
+    sectionPaddingTop: {{ settings.section_padding_top }},
+    sectionPaddingBottom: {{ settings.section_padding_bottom }},
+    spacingMultiplier: {{ settings.spacing_multiplier }}
+  };
+</script>
+
+{% schema %}
+{
+  "name": "Head Scripts",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Head Scripts"
+    }
+  ]
+}
+{% endschema %}

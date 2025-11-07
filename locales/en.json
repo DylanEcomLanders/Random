@@ -1,0 +1,32 @@
+{
+  "general": {
+    "404": {
+      "title": "Page not found",
+      "subtext": "The page you are looking for could not be found."
+    }
+  },
+  "header": {
+    "search": "Search",
+    "account": "Account",
+    "cart": "Cart"
+  },
+  "product": {
+    "add_to_cart": "Add to Cart",
+    "sold_out": "Sold Out",
+    "unavailable": "Unavailable"
+  },
+  "cart": {
+    "title": "Shopping Cart",
+    "empty": "Your cart is empty",
+    "continue_shopping": "Continue Shopping",
+    "checkout": "Proceed to Checkout",
+    "subtotal": "Subtotal",
+    "shipping": "Shipping",
+    "total": "Total"
+  },
+  "footer": {
+    "about": "About",
+    "quick_links": "Quick Links",
+    "contact": "Contact"
+  }
+}

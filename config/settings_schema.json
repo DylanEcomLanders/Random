@@ -1,0 +1,176 @@
+[
+  {
+    "name": "Brand Settings",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Brand Colors"
+      },
+      {
+        "type": "color",
+        "id": "color_primary",
+        "label": "Primary Color",
+        "default": "#A52338"
+      },
+      {
+        "type": "color",
+        "id": "color_primary_dark",
+        "label": "Primary Color - Dark",
+        "default": "#7D1A2B"
+      },
+      {
+        "type": "color",
+        "id": "color_primary_light",
+        "label": "Primary Color - Light",
+        "default": "#C63E4F"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Accent Color",
+        "default": "#E8D5C4"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Text Color",
+        "default": "#1a1a1a"
+      },
+      {
+        "type": "color",
+        "id": "color_bg",
+        "label": "Background Color",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "color_border",
+        "label": "Border Color",
+        "default": "#E0E0E0"
+      },
+      {
+        "type": "header",
+        "content": "Typography"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_serif_font",
+        "label": "Enable Serif Font (Playfair Display) for Headings",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_custom_fonts",
+        "label": "Enable Custom Font Loading",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Spacing Settings",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Section Padding"
+      },
+      {
+        "type": "range",
+        "id": "section_padding_top",
+        "min": 0,
+        "max": 100,
+        "step": 10,
+        "unit": "px",
+        "label": "Section Padding - Top",
+        "default": 48
+      },
+      {
+        "type": "range",
+        "id": "section_padding_bottom",
+        "min": 0,
+        "max": 100,
+        "step": 10,
+        "unit": "px",
+        "label": "Section Padding - Bottom",
+        "default": 48
+      },
+      {
+        "type": "range",
+        "id": "section_padding_left",
+        "min": 0,
+        "max": 100,
+        "step": 10,
+        "unit": "px",
+        "label": "Section Padding - Left",
+        "default": 16
+      },
+      {
+        "type": "range",
+        "id": "section_padding_right",
+        "min": 0,
+        "max": 100,
+        "step": 10,
+        "unit": "px",
+        "label": "Section Padding - Right",
+        "default": 16
+      },
+      {
+        "type": "header",
+        "content": "Spacing Scale"
+      },
+      {
+        "type": "range",
+        "id": "spacing_multiplier",
+        "min": 0.5,
+        "max": 2,
+        "step": 0.1,
+        "label": "Spacing Multiplier",
+        "default": 1
+      }
+    ]
+  },
+  {
+    "name": "Global Settings",
+    "settings": [
+      {
+        "type": "header",
+        "content": "General"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_breadcrumbs",
+        "label": "Show Breadcrumbs",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_animations",
+        "label": "Enable Animations",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "container_max_width",
+        "label": "Container Max Width",
+        "options": [
+          {
+            "value": "small",
+            "label": "Small (640px)"
+          },
+          {
+            "value": "medium",
+            "label": "Medium (1024px)"
+          },
+          {
+            "value": "large",
+            "label": "Large (1200px)"
+          },
+          {
+            "value": "extra-large",
+            "label": "Extra Large (1400px)"
+          }
+        ],
+        "default": "large"
+      }
+    ]
+  }
+]

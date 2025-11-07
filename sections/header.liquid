@@ -1,0 +1,110 @@
+<!-- Header Section -->
+<header class="site-header" role="banner">
+  <div class="container flex-between">
+    <div class="site-header__logo">
+      {% if shop.logo %}
+        {% assign logo_alt = shop.name | escape %}
+        <img src="{{ shop.logo | img_url: '200x' }}" alt="{{ logo_alt }}" class="logo">
+      {% else %}
+        <span class="h4">{{ shop.name }}</span>
+      {% endif %}
+    </div>
+    
+    <nav class="site-header__nav">
+      {% for link in linklists.main-menu.links %}
+        <a href="{{ link.url }}" class="nav-link">{{ link.title }}</a>
+      {% endfor %}
+    </nav>
+    
+    <div class="site-header__actions">
+      <button class="btn btn-icon" aria-label="Search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <use href="#icon-search"></use>
+        </svg>
+      </button>
+      <a href="/account" class="btn btn-icon" aria-label="Account">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <use href="#icon-account"></use>
+        </svg>
+      </a>
+      <a href="/cart" class="btn btn-icon" aria-label="Cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <use href="#icon-cart"></use>
+        </svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    background-color: var(--color-bg);
+    border-bottom: var(--border-width) solid var(--color-border);
+    padding: var(--spacing-4) 0;
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sticky);
+  }
+
+  .site-header__logo {
+    flex-shrink: 0;
+  }
+
+  .site-header__logo img {
+    max-height: 50px;
+    width: auto;
+  }
+
+  .site-header__nav {
+    display: flex;
+    gap: var(--spacing-8);
+  }
+
+  .nav-link {
+    font-weight: var(--font-weight-medium);
+    transition: color var(--transition-base);
+  }
+
+  .nav-link:hover {
+    color: var(--color-primary);
+  }
+
+  .site-header__actions {
+    display: flex;
+    gap: var(--spacing-4);
+  }
+
+  .btn-icon {
+    background: none;
+    border: none;
+    padding: var(--spacing-2);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text);
+    transition: color var(--transition-base);
+  }
+
+  .btn-icon:hover {
+    color: var(--color-primary);
+  }
+
+  @media (max-width: 768px) {
+    .site-header__nav {
+      display: none;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Header"
+    }
+  ]
+}
+{% endschema %}
