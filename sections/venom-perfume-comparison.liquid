@@ -1,0 +1,432 @@
+<div class="venom-comparison-section">
+  <div class="venom-comparison-container">
+    <!-- Left Card: Venom Perfume -->
+    <div class="comparison-card venom-card">
+      <div class="venom-card-content">
+        <h2 class="venom-title">{{ section.settings.venom_title }}</h2>
+        <p class="venom-subtitle">{{ section.settings.venom_subtitle }}</p>
+        
+        <div class="venom-benefits">
+          {% for i in (1..3) %}
+            {% assign benefit_key = 'benefit_' | append: i %}
+            {% assign icon_key = 'benefit_icon_' | append: i %}
+            <div class="benefit-item">
+              {% if section.settings[icon_key] %}
+                <img 
+                  src="{{ section.settings[icon_key] | image_url: width: 40 }}" 
+                  alt="Benefit icon {{ i }}"
+                  class="benefit-icon"
+                  loading="lazy"
+                />
+              {% else %}
+                <svg class="benefit-icon-default" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              {% endif %}
+              <span class="benefit-text">{{ section.settings[benefit_key] }}</span>
+            </div>
+          {% endfor %}
+        </div>
+
+        {% if section.settings.venom_image %}
+          <div class="venom-image-wrapper">
+            <img 
+              src="{{ section.settings.venom_image | image_url: width: 400 }}" 
+              alt="{{ section.settings.venom_title }}"
+              class="venom-image"
+              loading="lazy"
+            />
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Right Card: Normal Perfume -->
+    <div class="comparison-card normal-card">
+      <div class="normal-card-content">
+        <h3 class="normal-title">{{ section.settings.normal_title }}</h3>
+        
+        <div class="normal-drawbacks">
+          {% for i in (1..5) %}
+            {% assign drawback_key = 'drawback_' | append: i %}
+            <div class="drawback-item">
+              <svg class="drawback-icon" viewBox="0 0 24 24" fill="currentColor">
+                <line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <span class="drawback-text">{{ section.settings[drawback_key] }}</span>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .venom-comparison-section {
+    width: 100%;
+    padding: 3rem 1rem;
+    background-color: {{ section.settings.section_bg_color }};
+  }
+
+  .venom-comparison-container {
+    max-width: 1728px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: stretch;
+  }
+
+  /* Left Card - Venom */
+  .comparison-card {
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .venom-card {
+    background: linear-gradient(135deg, #080808 0%, #1a0a0a 100%);
+    position: relative;
+    padding: 3rem;
+    color: white;
+    min-height: 600px;
+  }
+
+  .venom-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to left, rgba(165, 35, 56, 0.15) 0%, transparent 100%);
+    pointer-events: none;
+  }
+
+  .venom-card-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .venom-title {
+    font-family: 'Awesome Serif', serif;
+    font-size: 44.2px;
+    color: {{ section.settings.venom_title_color }};
+    margin: 0 0 1rem 0;
+    line-height: 1.2;
+    font-weight: 700;
+  }
+
+  .venom-subtitle {
+    font-family: 'Helvetica Now Display', 'Helvetica Neue', sans-serif;
+    font-size: 18.2px;
+    color: white;
+    margin: 0 0 2rem 0;
+    line-height: 1.4;
+    opacity: 0.95;
+  }
+
+  .venom-benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    flex-grow: 1;
+  }
+
+  .benefit-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .benefit-icon,
+  .benefit-icon-default {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    color: {{ section.settings.venom_title_color }};
+  }
+
+  .benefit-icon-default {
+    stroke: currentColor;
+    stroke-width: 2;
+  }
+
+  .benefit-text {
+    font-family: 'Helvetica Now Display', 'Helvetica Neue', sans-serif;
+    font-size: 18.2px;
+    color: white;
+    line-height: 1.3;
+  }
+
+  .venom-image-wrapper {
+    margin-top: auto;
+    padding-top: 2rem;
+  }
+
+  .venom-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+  }
+
+  /* Right Card - Normal */
+  .normal-card {
+    background-color: white;
+    border: 2px solid #e5e5e5;
+    padding: 3rem;
+    min-height: 600px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .normal-card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .normal-title {
+    font-family: 'Helvetica Now Display', 'Helvetica Neue', sans-serif;
+    font-size: 20px;
+    color: #000;
+    margin: 0 0 1.5rem 0;
+    line-height: 1.3;
+    font-weight: 600;
+  }
+
+  .normal-drawbacks {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .drawback-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .drawback-icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    color: rgba(0, 0, 0, 0.5);
+    margin-top: 2px;
+  }
+
+  .drawback-text {
+    font-family: 'Helvetica Now Display', 'Helvetica Neue', sans-serif;
+    font-size: 16.9px;
+    color: rgba(0, 0, 0, 0.6);
+    line-height: 1.4;
+  }
+
+  /* Tablet Breakpoint */
+  @media (max-width: 1199px) {
+    .venom-comparison-container {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .venom-card,
+    .normal-card {
+      min-height: auto;
+      padding: 2rem;
+    }
+
+    .venom-title {
+      font-size: 36px;
+    }
+
+    .venom-subtitle {
+      font-size: 16px;
+    }
+
+    .benefit-text {
+      font-size: 16px;
+    }
+
+    .normal-title {
+      font-size: 18px;
+    }
+
+    .drawback-text {
+      font-size: 15px;
+    }
+  }
+
+  /* Mobile Breakpoint */
+  @media (max-width: 767px) {
+    .venom-comparison-section {
+      padding: 2rem 1rem;
+    }
+
+    .venom-comparison-container {
+      gap: 1rem;
+    }
+
+    .venom-card,
+    .normal-card {
+      padding: 1.5rem;
+      min-height: auto;
+    }
+
+    .venom-title {
+      font-size: 28px;
+    }
+
+    .venom-subtitle {
+      font-size: 14px;
+    }
+
+    .benefit-item {
+      gap: 0.75rem;
+    }
+
+    .benefit-icon,
+    .benefit-icon-default {
+      width: 32px;
+      height: 32px;
+    }
+
+    .benefit-text {
+      font-size: 14px;
+    }
+
+    .venom-image-wrapper {
+      padding-top: 1.5rem;
+    }
+
+    .normal-title {
+      font-size: 16px;
+    }
+
+    .drawback-item {
+      gap: 0.75rem;
+    }
+
+    .drawback-text {
+      font-size: 14px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Venom Perfume Comparison",
+  "settings": [
+    {
+      "type": "text",
+      "id": "venom_title",
+      "label": "Venom Title",
+      "default": "Venom™ Pheromone Perfume Collection"
+    },
+    {
+      "type": "textarea",
+      "id": "venom_subtitle",
+      "label": "Venom Subtitle",
+      "default": "When it comes to sparking attraction, Venom Scents does what regular perfume can't."
+    },
+    {
+      "type": "color",
+      "id": "venom_title_color",
+      "label": "Venom Title Color",
+      "default": "#A52338"
+    },
+    {
+      "type": "image_picker",
+      "id": "venom_image",
+      "label": "Venom Product Image"
+    },
+    {
+      "type": "text",
+      "id": "benefit_1",
+      "label": "Benefit 1",
+      "default": "Proven to Spark Attraction"
+    },
+    {
+      "type": "image_picker",
+      "id": "benefit_icon_1",
+      "label": "Benefit 1 Icon"
+    },
+    {
+      "type": "text",
+      "id": "benefit_2",
+      "label": "Benefit 2",
+      "default": "Creates Emotional & Desire Response"
+    },
+    {
+      "type": "image_picker",
+      "id": "benefit_icon_2",
+      "label": "Benefit 2 Icon"
+    },
+    {
+      "type": "text",
+      "id": "benefit_3",
+      "label": "Benefit 3",
+      "default": "Backed by Pheromone Science"
+    },
+    {
+      "type": "image_picker",
+      "id": "benefit_icon_3",
+      "label": "Benefit 3 Icon"
+    },
+    {
+      "type": "text",
+      "id": "normal_title",
+      "label": "Normal Perfume Title",
+      "default": "Normal Perfume"
+    },
+    {
+      "type": "text",
+      "id": "drawback_1",
+      "label": "Drawback 1",
+      "default": "No effect on attraction"
+    },
+    {
+      "type": "text",
+      "id": "drawback_2",
+      "label": "Drawback 2",
+      "default": "Same Scent on Everyone"
+    },
+    {
+      "type": "text",
+      "id": "drawback_3",
+      "label": "Drawback 3",
+      "default": "Overpowering Smell"
+    },
+    {
+      "type": "text",
+      "id": "drawback_4",
+      "label": "Drawback 4",
+      "default": "Fades Within Hours"
+    },
+    {
+      "type": "text",
+      "id": "drawback_5",
+      "label": "Drawback 5",
+      "default": "No Emotional Impact"
+    },
+    {
+      "type": "color",
+      "id": "section_bg_color",
+      "label": "Section Background Color",
+      "default": "#f8f8f8"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Venom Perfume Comparison"
+    }
+  ]
+}
+{% endschema %}
