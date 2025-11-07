@@ -1,0 +1,56 @@
+<!-- Collection Page Template -->
+<div class="container py-12">
+  <h1>{{ collection.title }}</h1>
+  
+  {% if collection.description %}
+    <div class="collection-description">
+      {{ collection.description }}
+    </div>
+  {% endif %}
+  
+  <div class="products-grid grid-3">
+    {% for product in collection.products %}
+      <div class="product-card card">
+        {% if product.featured_image %}
+          <img src="{{ product.featured_image | img_url: '400x' }}" alt="{{ product.featured_image.alt | escape }}">
+        {% endif %}
+        <h4 class="mt-4">{{ product.title }}</h4>
+        <p class="text-muted">{{ product.price | money }}</p>
+        <a href="{{ product.url }}" class="button button-small">View Product</a>
+      </div>
+    {% endfor %}
+  </div>
+  
+  {% if collection.products.size == 0 %}
+    <p>No products found in this collection.</p>
+  {% endif %}
+</div>
+
+<style>
+  .collection-description {
+    margin-bottom: var(--spacing-12);
+  }
+
+  .product-card {
+    text-align: center;
+  }
+
+  .product-card img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--border-radius-lg);
+    margin-bottom: var(--spacing-4);
+  }
+
+  @media (max-width: 768px) {
+    .products-grid {
+      grid-template-columns: repeat(2, 1fr) !important;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .products-grid {
+      grid-template-columns: 1fr !important;
+    }
+  }
+</style>

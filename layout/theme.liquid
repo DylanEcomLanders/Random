@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000">
+    <link rel="canonical" href="{{ canonical_url }}">
+    
+    {% if page_description %}
+      <meta name="description" content="{{ page_description | escape }}">
+    {% endif %}
+
+    <title>{{ page_title }}{% if page_title and shop.name != page_title %} | {{ shop.name }}{% endif %}</title>
+
+    {% render 'meta-tags' %}
+
+    <!-- Font loading -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Helvetica+Neue:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Theme CSS -->
+    {{ 'venom-base.css' | asset_url | stylesheet_tag }}
+
+    {% section 'head-scripts' %}
+  </head>
+
+  <body class="template-{{ page.template | replace: '.', '-' }}">
+    {% section 'header' %}
+
+    <main id="MainContent" class="main-content">
+      {{ content_for_layout }}
+    </main>
+
+    {% section 'footer' %}
+
+    {% render 'icons' %}
+    {% section 'body-scripts' %}
+  </body>
+</html>

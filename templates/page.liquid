@@ -1,0 +1,40 @@
+<!-- Page Template -->
+<div class="container py-12">
+  <h1>{{ page.title }}</h1>
+  
+  <div class="page-content">
+    {{ page.content }}
+  </div>
+</div>
+
+<style>
+  .page-content {
+    max-width: 800px;
+    margin: var(--spacing-8) auto;
+    line-height: var(--line-height-relaxed);
+  }
+
+  .page-content p {
+    margin-bottom: var(--spacing-6);
+  }
+
+  .page-content h2 {
+    margin-top: var(--spacing-8);
+    margin-bottom: var(--spacing-4);
+  }
+
+  .page-content h3 {
+    margin-top: var(--spacing-6);
+    margin-bottom: var(--spacing-3);
+  }
+
+  .page-content ul,
+  .page-content ol {
+    margin-left: var(--spacing-6);
+    margin-bottom: var(--spacing-6);
+  }
+
+  .page-content li {
+    margin-bottom: var(--spacing-2);
+  }
+</style>

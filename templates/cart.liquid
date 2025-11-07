@@ -1,0 +1,91 @@
+<!-- Cart Page Template -->
+<div class="container py-12">
+  <h1>Shopping Cart</h1>
+  
+  {% if cart.item_count > 0 %}
+    <div class="cart-container">
+      <table class="cart-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Total</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in cart.items %}
+            <tr>
+              <td>{{ item.product.title }}</td>
+              <td>{{ item.price | money }}</td>
+              <td>{{ item.quantity }}</td>
+              <td>{{ item.final_line_price | money }}</td>
+              <td><a href="/cart/change?id={{ item.key }}&quantity=0">Remove</a></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      
+      <div class="cart-summary">
+        <div class="summary-row">
+          <span>Subtotal:</span>
+          <span>{{ cart.subtotal_price | money }}</span>
+        </div>
+        <div class="summary-row">
+          <span>Shipping:</span>
+          <span>Calculated at checkout</span>
+        </div>
+        <div class="summary-row summary-total">
+          <span>Total:</span>
+          <span>{{ cart.total_price | money }}</span>
+        </div>
+        <a href="/checkout" class="button button-large mt-6">Proceed to Checkout</a>
+      </div>
+    </div>
+  {% else %}
+    <p>Your cart is empty</p>
+    <a href="/products" class="button">Continue Shopping</a>
+  {% endif %}
+</div>
+
+<style>
+  .cart-table {
+    width: 100%;
+    margin-bottom: var(--spacing-8);
+    border-collapse: collapse;
+  }
+
+  .cart-table th,
+  .cart-table td {
+    padding: var(--spacing-4);
+    text-align: left;
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+
+  .cart-table th {
+    font-weight: var(--font-weight-bold);
+    background-color: var(--color-bg-secondary);
+  }
+
+  .cart-summary {
+    background-color: var(--color-bg-secondary);
+    padding: var(--spacing-6);
+    border-radius: var(--border-radius-lg);
+    max-width: 400px;
+    margin-left: auto;
+  }
+
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-4);
+  }
+
+  .summary-total {
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-lg);
+    padding-top: var(--spacing-4);
+    border-top: var(--border-width) solid var(--color-border);
+  }
+</style>
